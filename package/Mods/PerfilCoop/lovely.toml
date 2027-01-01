@@ -1,0 +1,25 @@
+[manifest]
+version = "1.0"
+priority = -100
+dump_lua = false
+
+[[patches]]
+[patches.copy]
+target = "main.lua"
+position = "prepend"
+sources = ["perfil.lua"]
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "G.STEAM = st"
+position = "after"
+payload = """
+G.F_NO_ACHIEVEMENTS = true
+if st.userStats then
+  st.userStats.setAchievement = function() return false end
+  st.userStats.setStatInt = function() return false end
+  st.userStats.storeStats = function() return true end
+end
+"""
+match_indent = true
