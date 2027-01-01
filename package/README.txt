@@ -1,11 +1,12 @@
 BALATRO COOP 1.0 | Windows 64-bit
 
 INSTALL (every player)
-1. Extract the whole ZIP into a new folder, outside the Steam folder.
-2. With Steam running and Balatro closed, open "Play COOP.cmd".
-   The first time it copies your Steam Balatro into this folder. If it
-   cannot find it, drag your Balatro folder onto the window and press Enter.
-3. To play alone, open Balatro from Steam as always.
+1. Open your Balatro folder, the one with Balatro.exe.
+   In Steam: right-click Balatro > Manage > Browse local files.
+2. Drag everything from this ZIP into that folder. Accept replacing files.
+3. With Steam running and Balatro closed, open "Play COOP.cmd".
+4. To play alone, open Balatro from Steam as always. The co-op mod does
+   not load then. A black console window may open too; that is normal.
 
 PLAY ONLINE
 Over Steam (no VPN, no IP). Everyone needs Steam running and their own
@@ -29,7 +30,15 @@ Co-op saves live in %APPDATA%\BalatroCoop. Your normal runs
 in co-op.
 
 UNINSTALL
-Delete this folder.
+In your Balatro folder, delete version.dll, Play COOP.cmd,
+Mods\BalatroCoop and Mods\PerfilCoop. Keep version.dll if you use other mods.
+
+ESPANOL
+1. Abre la carpeta donde esta Balatro.exe. En Steam: clic derecho en
+   Balatro > Administrar > Ver archivos locales.
+2. Arrastra TODO lo de este ZIP dentro. Si pregunta, acepta reemplazar.
+3. Con Steam abierto y Balatro cerrado, abre "Play COOP.cmd".
+Tu partida normal no se toca: el coop guarda en %APPDATA%\BalatroCoop.
 
 CREDITS
 Based on Balatro Duo 0.8.2 by dobrodeetel (MIT license, LICENSE.txt).

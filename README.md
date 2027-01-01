@@ -89,15 +89,15 @@ The mod checks GitHub for new versions, verifies the download and offers to rest
 **Every player** needs to do this, using the same version of the mod:
 
 1. ⬇️ Download **[Balatro-Coop-1.0.zip](../../releases/download/v1.0/Balatro-Coop-1.0.zip)**.
-2. 📂 Extract the **whole** ZIP into a new folder, **outside** your Steam folder.
-3. ▶️ With **Steam open** and **Balatro closed**, open **`Play COOP.cmd`**.
-4. 🃏 The first time, it copies your Steam version of Balatro into that folder. If it can't find the game, drag your Balatro folder onto the window and press **Enter**.
+2. 📂 Open your **Balatro folder**, the one with `Balatro.exe`. In Steam: right-click Balatro → **Manage** → **Browse local files**.
+3. 🖱️ **Drag everything** from the ZIP into that folder. If Windows asks, accept replacing files.
+4. ▶️ With **Steam open** and **Balatro closed**, open **`Play COOP.cmd`**.
 
 That's it! Open `Play COOP.cmd` whenever you want to play co-op. 🎉
 
 ### 💡 Good to know
 
-- 🛡️ **Your normal saves are safe.** Co-op uses a separate profile in `%APPDATA%\BalatroCoop`. To play solo, launch Balatro from Steam as usual.
+- 🛡️ **Your normal saves are safe.** Co-op uses a separate profile in `%APPDATA%\BalatroCoop`. To play solo, launch Balatro from Steam as usual: the co-op mod won't load. A black console window may open with it; that's normal.
 - 🏅 **No Steam achievements** are unlocked in co-op.
 - 💬 **Menus are in English**, or in Spanish if your game is set to Spanish.
 
@@ -143,10 +143,10 @@ Works on your home network or over a VPN such as **Radmin VPN**.
 
 - **Can't connect over Steam** 🌐 Make sure everyone has Steam open and online, with different accounts. If it still fails, try playing by IP.
 - **The invitation opens normal Balatro** 📨 Close it, open `Play COOP.cmd` first and accept the invitation again, or join with the code.
-- **Can't connect by IP** 📡 Check that you are all on the same network or VPN, and that Windows Firewall allows `BalatroCoop.exe`.
+- **Can't connect by IP** 📡 Check that you are all on the same network or VPN, and that Windows Firewall allows `Balatro.exe`.
 - **"Different version"** 🔁 Everyone needs the same version of the mod. Go to **Coop → Updates**, or all download the [latest release](../../releases/latest).
-- **Missing files** 📂 Extract the whole ZIP before opening anything.
-- **Uninstalling** 🗑️ Delete the folder. Your Steam copy of Balatro stays as it was.
+- **"Drag ALL files from the ZIP"** 📂 `Play COOP.cmd` is not next to `Balatro.exe`, or some files are missing. Drag the whole ZIP in again.
+- **Uninstalling** 🗑️ In your Balatro folder, delete `version.dll`, `Play COOP.cmd`, `Mods\BalatroCoop` and `Mods\PerfilCoop`. Keep `version.dll` if you use other mods.
 
 ## 💛 Credits
 
