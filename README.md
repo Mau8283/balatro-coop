@@ -15,7 +15,7 @@
 
 ## [⬇️ Download version 1.0](../../releases/download/v1.0/Balatro-Coop-1.0.zip)
 
-🌍 **[Visit the website](https://claude.ai/artifact/BmsoJ4Sn45DydjUkjTTJYd)**
+🌍 **[Visit the website](https://balatrocoop.github.io)**
 
 </div>
 
