@@ -15,7 +15,7 @@
 
 ## [⬇️ Download version 1.0](../../releases/download/v1.0/Balatro-Coop-1.0.zip)
 
-🌍 **[Visit the website](https://balatrocoop.github.io)**
+🌍 **[Visit the website](https://balatrocoop.github.io)** · ☕ **[Buy me a coffee](https://buymeacoffee.com/mau8283)**
 
 </div>
 
@@ -157,6 +157,10 @@ Works on your home network or over a VPN such as **Radmin VPN**.
 - **"Different version"** 🔁 Everyone needs the same version of the mod. Go to **Coop → Updates**, or all download the [latest release](../../releases/latest).
 - **"Drag ALL files from the ZIP"** 📂 `Play COOP.cmd` is not next to `Balatro.exe`, or some files are missing. Drag the whole ZIP in again.
 - **Uninstalling** 🗑️ In your Balatro folder, delete `version.dll`, `Play COOP.cmd`, `Add to Steam.cmd`, `Mods\BalatroCoop` and `Mods\PerfilCoop`. Keep `version.dll` if you use other mods. If you added it to Steam, right-click **Balatro Coop** in your library → **Manage** → **Remove non-Steam game**.
+
+## ☕ Support
+
+Balatro Coop is free. If you've had a good time with it, you can [buy me a coffee](https://buymeacoffee.com/mau8283). Thank you! 💛
 
 ## 💛 Credits
 
