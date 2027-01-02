@@ -17,9 +17,9 @@
 
 🌍 **[Visit the website](https://balatrocoop.github.io)** · ☕ **[Buy me a coffee](https://buymeacoffee.com/mau8283)**
 
-<a href="https://balatrocoop.github.io/#trailer"><img src="screenshots/trailer.webp" alt="Watch the Balatro Coop trailer" width="100%"></a>
+<a href="https://www.youtube.com/watch?v=S_2znBNAP48"><img src="screenshots/trailer.webp" alt="Watch the Balatro Coop trailer" width="100%"></a>
 
-▶️ **[Watch the trailer](https://balatrocoop.github.io/#trailer)** · Music and sound effects from Balatro
+▶️ **[Watch the trailer on YouTube](https://www.youtube.com/watch?v=S_2znBNAP48)** · Music and sound effects from Balatro
 
 </div>
 
