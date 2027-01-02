@@ -45,6 +45,8 @@ Everyone plays **their own run**, with their own deck, jokers and shop. But the 
 ### 👀 Pull up a chair at their table
 Watch your partner's cards and jokers live, with sound and animations. You can see each other's cursors too.
 
+Hover over any of their cards to read it **with their real values**, even if you haven't unlocked it yet.
+
 <img src="screenshots/spectator.webp" alt="Watching a partner's table live" width="100%">
 
 ### 🎯 Point out the play
@@ -94,6 +96,14 @@ The mod checks GitHub for new versions, verifies the download and offers to rest
 4. ▶️ With **Steam open** and **Balatro closed**, open **`Play COOP.cmd`**.
 
 That's it! Open `Play COOP.cmd` whenever you want to play co-op. 🎉
+
+### 🎮 Add it to your Steam library (optional)
+
+Open **`Add to Steam.cmd`** once, from the same folder. Steam restarts and **Balatro Coop** appears in your library with its own cover, so you can launch it like any other game.
+
+- It is added to the Steam account you are using. Your other shortcuts stay as they are, and a backup is saved first.
+- Close any Steam game or download before you open it.
+- If you move the game folder, open it again.
 
 ### 💡 Good to know
 
@@ -146,7 +156,7 @@ Works on your home network or over a VPN such as **Radmin VPN**.
 - **Can't connect by IP** 📡 Check that you are all on the same network or VPN, and that Windows Firewall allows `Balatro.exe`.
 - **"Different version"** 🔁 Everyone needs the same version of the mod. Go to **Coop → Updates**, or all download the [latest release](../../releases/latest).
 - **"Drag ALL files from the ZIP"** 📂 `Play COOP.cmd` is not next to `Balatro.exe`, or some files are missing. Drag the whole ZIP in again.
-- **Uninstalling** 🗑️ In your Balatro folder, delete `version.dll`, `Play COOP.cmd`, `Mods\BalatroCoop` and `Mods\PerfilCoop`. Keep `version.dll` if you use other mods.
+- **Uninstalling** 🗑️ In your Balatro folder, delete `version.dll`, `Play COOP.cmd`, `Add to Steam.cmd`, `Mods\BalatroCoop` and `Mods\PerfilCoop`. Keep `version.dll` if you use other mods. If you added it to Steam, right-click **Balatro Coop** in your library → **Manage** → **Remove non-Steam game**.
 
 ## 💛 Credits
 

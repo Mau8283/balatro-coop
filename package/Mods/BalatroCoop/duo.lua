@@ -2595,6 +2595,7 @@ function D.view_snapshot(with_deck)
   s.duoTotal=(g.current_round.current_hand or {}).chip_total_text or ''
   s.left = D.left_pack()
   s.duoTarot = (g.consumeable_usage_total or {}).tarot or 0
+  s.tip = D.tip_pack and D.tip_pack(g)
   s.duoHands = {}
   for key,h in pairs(g.hands or {}) do
     if h.visible or (h.played or 0)>0 then
@@ -2761,7 +2762,7 @@ local function view_area(list, slots, scale, width_cards)
         loading = true
         local c = Card(area.T.x + area.T.w / 2, area.T.y, G.CARD_W, G.CARD_H, G.P_CENTERS.j_joker, G.P_CENTERS.c_base)
         loading = nil
-        c:load(sv)
+        D.load_theirs(c,sv)
         return c
       end)
       c.duo_view = true
@@ -3170,19 +3171,121 @@ local function with_game(fake, fn)
   return ok, r
 end
 
--- Remote numbers for the tooltip only. Never alter the local usage table.
+-- Tooltips of a watched table. The game works them out from G.GAME, G.jokers, G.deck and
+-- G.playing_cards, which are ours: while a copied card is described (and only then) they are
+-- swapped for the watched player's. Nothing of this run or of this profile is written.
+
+-- what the watched player's tooltips need and the rest of the snapshot does not carry
+function D.tip_pack(g)
+  local cr = g.current_round or {}
+  local planets = 0
+  for _, u in pairs(g.consumeable_usage or {}) do
+    if type(u) == 'table' and u.set == 'Planet' then planets = planets + 1 end
+  end
+  local blind = g.blind
+  local okb, kind = pcall(function() return blind:get_type() end)
+  local cards = G.deck and G.deck.cards
+  local top = cards and cards[#cards]
+  return {idol = cr.idol_card, mail = cr.mail_card, ancient = cr.ancient_card, castle = cr.castle_card,
+    odds = g.probabilities and g.probabilities.normal, planets = planets, start = g.starting_deck_size,
+    ecto = g.ecto_minus, last = g.last_tarot_planet, buffer = g.dollar_buffer,
+    boss = okb and kind == 'Boss' and not blind.disabled or nil,
+    top = type(top) == 'table' and top.base and {id = top.base.id, suit = top.base.suit} or nil}
+end
+
+-- values the game recounts on every frame from the table in play
+local RECOUNTED = {['Steel Joker'] = 'steel_tally', ['Stone Joker'] = 'stone_tally', ['Cloud 9'] = 'nine_tally',
+  ["Driver's License"] = 'driver_tally', Throwback = 'x_mult', ['Joker Stencil'] = 'x_mult',
+  Swashbuckler = 'mult', Temperance = 'money'}
+
+-- load a card of the other player: shown as they see it, even if it is still locked or not
+-- discovered in this profile (that stays as it was)
+function D.load_theirs(c, sv)
+  sv.params = sv.params or {}
+  sv.params.bypass_discovery_center = true
+  sv.bypass_lock, sv.bypass_discovery_center, sv.bypass_discovery_ui = true, true, true
+  local key = sv.ability and RECOUNTED[sv.ability.name]
+  c.duoOwn = key and {key = key, value = sv.ability[key]} or nil
+  c:load(sv)
+end
+
+do
+  local original = Card.update
+  if original then
+    function Card:update(dt)
+      if not self.duo_view then return original(self, dt) end
+      local name = self.ability and self.ability.name
+      local theirs = (name == 'Blueprint' or name == 'Brainstorm') and D.view and D.view.areas and D.view.areas.jokers
+      if theirs and theirs.cards and not theirs.REMOVED then
+        -- what they copy depends on the joker next to them
+        local mine = G.jokers
+        G.jokers = theirs
+        local ok, err = pcall(original, self, dt)
+        G.jokers = mine
+        if not ok then error(err, 0) end
+      else
+        original(self, dt)
+      end
+      if self.duoOwn and self.ability then self.ability[self.duoOwn.key] = self.duoOwn.value end
+    end
+  end
+end
+
+-- as many cards as they have: the game only counts them (and reads the next one)
+local function card_row(n, top)
+  local t = {}
+  local stub = {base = top or {id = 11, suit = 'Diamonds'}, ability = {}, config = {center = {}}}
+  for i = 1, tonumber(n) or 0 do t[i] = stub end
+  return t
+end
+
+local function their_game(s)
+  local real, tip = G.GAME, s.tip or {}
+  local planets = {}
+  for i = 1, tonumber(tip.planets) or 0 do planets[i] = {set = 'Planet'} end
+  local levels = s.duoHands or {}
+  local hands = setmetatable({}, {__index = function(_, k)
+    local h = real.hands and real.hands[k]
+    return h and setmetatable({level = levels[k] and levels[k].level or 1}, {__index = h})
+  end})
+  local game = {consumeable_usage_total = setmetatable({tarot = tonumber(s.duoTarot) or '?'}, {__index = real.consumeable_usage_total}),
+    dollars = s.money, hands = hands}
+  if s.tip then
+    game.current_round = setmetatable({idol_card = tip.idol, mail_card = tip.mail, ancient_card = tip.ancient,
+      castle_card = tip.castle}, {__index = real.current_round})
+    game.probabilities = setmetatable({normal = tip.odds}, {__index = real.probabilities})
+    game.consumeable_usage = planets
+    game.starting_deck_size, game.ecto_minus = tip.start, tip.ecto or 1
+    game.dollar_buffer = tip.buffer or 0
+    -- false, not nil: with nil the one of this run would be read
+    game.last_tarot_planet = tip.last or false
+    game.blind = setmetatable({disabled = not tip.boss, get_type = function() return tip.boss and 'Boss' or 'Small' end},
+      {__index = real.blind})
+  end
+  return setmetatable(game, {__index = real})
+end
+
 do
   local original = Card.generate_UIBox_ability_table
   function Card:generate_UIBox_ability_table(...)
-    local snap = self.duo_view and D.view and D.view.snap
-    if not (snap and self.ability and self.ability.name == 'Fortune Teller') then
-      return original(self,...)
-    end
-    local proxy = setmetatable({consumeable_usage_total={tarot=tonumber(snap.duoTarot) or '?'}},{__index=G.GAME})
-    local args={...}
-    local ok,result=with_game(proxy,function() return original(self,unpack(args)) end)
-    if not ok then error(result) end
-    return result
+    local v = self.duo_view and D.view
+    local snap = v and v.snap
+    if not (snap and self.ability) then return original(self, ...) end
+    local args = {...}
+    local game, jokers, deck, playing = G.GAME, G.jokers, G.deck, G.playing_cards
+    local ok, result = pcall(function()
+      local row = v.areas and v.areas.jokers
+      local theirs = their_game(snap)
+      G.GAME = theirs
+      if row and row.cards and not row.REMOVED then G.jokers = row end
+      if snap.deckn then G.deck = setmetatable({cards = card_row(snap.deckn, snap.tip and snap.tip.top)}, {__index = deck}) end
+      if snap.deckt then G.playing_cards = card_row(snap.deckt) end
+      return original(self, unpack(args))
+    end)
+    G.GAME, G.jokers, G.deck, G.playing_cards = game, jokers, deck, playing
+    if ok then return result end
+    if not D.tipErr then D.tipErr = true; D.log('ERR tooltip %s', tostring(result)) end
+    return original(self, ...)
   end
 end
 
@@ -3243,7 +3346,7 @@ local function spectator_load(c,sv)
     c.duoMasked,c.no_ui=nil,nil
     c.states.hover.can=true
   end
-  c:load(sv)
+  D.load_theirs(c,sv)
   if reveal and c.pinch and c.VT and not G.SETTINGS.reduced_motion then
     c.sprite_facing='back';c.flipping='b2f';c.pinch.x=true
   end
