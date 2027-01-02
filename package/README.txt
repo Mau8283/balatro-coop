@@ -45,8 +45,14 @@ ESPANOL
    tu biblioteca de Steam. Steam se reinicia.
 Tu partida normal no se toca: el coop guarda en %APPDATA%\BalatroCoop.
 
+LICENSE
+Balatro Coop, Copyright (c) 2026-2027 Mau8283.
+Free software under the GNU GPL v3.0 (LICENSE.txt), with no warranty.
+Source code: https://github.com/Mau8283/balatro-coop
+
 CREDITS
-Based on Balatro Duo 0.8.2 by dobrodeetel (MIT license, LICENSE.txt).
+Based on Balatro Duo 0.8.2 by dobrodeetel (MIT license,
+BALATRO-DUO-LICENSE.txt).
 https://github.com/dobrodeetel/balatro-duo
 Includes Lovely by Ethan Green (MIT license, LOVELY-LICENSE.md).
 Fan project, not affiliated with LocalThunk or Playstack.

@@ -11,7 +11,7 @@
 [![Windows](https://img.shields.io/badge/Windows-64--bit-2f9e74?style=for-the-badge)](#-installation)
 [![Steam](https://img.shields.io/badge/online-via_Steam-1b2838?style=for-the-badge&logo=steam&logoColor=white)](#-play-with-friends)
 [![Languages](https://img.shields.io/badge/menus-English_%7C_Español-e98a00?style=for-the-badge)](#-good-to-know)
-[![License](https://img.shields.io/badge/license-MIT-ee4b41?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0-ee4b41?style=for-the-badge)](LICENSE)
 
 ## [⬇️ Download version 1.0](../../releases/download/v1.0/Balatro-Coop-1.0.zip)
 
@@ -162,10 +162,18 @@ Works on your home network or over a VPN such as **Radmin VPN**.
 
 Balatro Coop is free. If you've had a good time with it, you can [buy me a coffee](https://buymeacoffee.com/mau8283). Thank you! 💛
 
+## 📄 License
+
+Balatro Coop is free software under the **[GNU General Public License v3.0](LICENSE)**: you can use, change and share it, but if you distribute it or a modified version, you must do so under the same license and share the source code.
+
+Copyright (c) 2026-2027 Mau8283. It comes with no warranty.
+
+The parts that come from Balatro Duo and Lovely keep their original MIT notices: [Balatro Duo](BALATRO-DUO-LICENSE.txt) and [Lovely](package/LOVELY-LICENSE.md).
+
 ## 💛 Credits
 
 - 🧩 Based on **[Balatro Duo 0.8.2](https://github.com/dobrodeetel/balatro-duo)** by **dobrodeetel** (MIT license).
 - 💉 Includes **[Lovely](https://github.com/ethangreen-dev/lovely-injector)** by **Ethan Green** (MIT license).
-- 🎴 Balatro belongs to **LocalThunk** and **Playstack**. The game images shown in the screenshots are theirs and are not covered by the MIT license.
+- 🎴 Balatro belongs to **LocalThunk** and **Playstack**. The game images shown in the screenshots are theirs and are not covered by the license of this mod.
 
 This is a fan project, not affiliated with LocalThunk or Playstack.
