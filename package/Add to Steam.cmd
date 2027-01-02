@@ -140,6 +140,8 @@ try {
   foreach ($x in @('portrait.jpg','p.jpg'),@('wide.jpg','.jpg'),@('hero.jpg','_hero.jpg'),@('logo.png','_logo.png')) {
     if (Test-Path -LiteralPath "$art\$($x[0])") { Copy-Item -LiteralPath "$art\$($x[0])" "$config\grid\$id$($x[1])" -Force }
   }
+  # size and place of the logo over the picture
+  [IO.File]::WriteAllText("$config\grid\$id.json",'{"nVersion":1,"logoPosition":{"pinnedPosition":"BottomLeft","nWidthPct":36,"nHeightPct":78}}',$utf)
   $ok=$true
 } catch { $ok=$false; $problem=$_ }
 if ($reopen) { Start-Process "$steam\steam.exe" }
