@@ -17,6 +17,10 @@
 
 🌍 **[Visit the website](https://balatrocoop.github.io)** · ☕ **[Buy me a coffee](https://buymeacoffee.com/mau8283)**
 
+<a href="https://balatrocoop.github.io/#trailer"><img src="screenshots/trailer.webp" alt="Watch the Balatro Coop trailer" width="100%"></a>
+
+▶️ **[Watch the trailer](https://balatrocoop.github.io/#trailer)** · Music and sound effects from Balatro
+
 </div>
 
 Everyone plays **their own run**, with their own deck, jokers and shop. But the blind belongs to **all of you**: your scores add up, and you either beat it together or go down together. 💥
